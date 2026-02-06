@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #ffd6e7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        text-align: center;
+        max-width: 350px;
+        width: 90%;
+    }
+
+    h1 {
+        color: #cc0066;
+        font-size: 22px;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 10px 20px;
+        margin: 15px;
+        cursor: pointer;
+        border-radius: 10px;
+        border: none;
+    }
+
+    #yesBtn {
+        background-color: #ff4d88;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #cccccc;
+        position: absolute;
+    }
+
+    #message {
+        font-size: 16px;
+        color: #cc0066;
+        margin-top: 20px;
+        display: none;
+        line-height: 1.4;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh); opacity: 1; }
+        100% { transform: translateY(110vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Omnia el yamani will you be my valentine ❤️ ?</h1>
+
+    <button id="yesBtn" onclick="sayYes()">Yes</button>
+    <button id="noBtn" onclick="sayNo()">No</button>
+
+    <div id="message">
+        Awww khtariti yes HAPPY VALENTINE’S BABY dba nti hiya lvalentine dyali 3amayn mtab3in i hope tkon ktr mn 3amayn w lmra talta ngolha lik b tari9a 7ssn w kola 3am nzid ntwr mn kifach tngolha w fach antzwjo ANDIRHA LIK B WA7D TARI9A 3MRK ATKHYLIHA anyways thanks baby. &lt;3
+    </div>
+</div> 
+
+<script>
+let noSize = 18;
+let yesSize = 18;
+
+function sayYes() {
+    document.getElementById("message").style.display = "block";
+}
+
+function sayNo() {
+    alert("FKRI MZYAN A ZWINA OMNIA STP");
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // Shrink NO
+    noSize -= 2;
+    if (noSize > 8) {
+        noBtn.style.fontSize = noSize + "px";
+        noBtn.style.padding = (noSize / 2) + "px";
+    }
+
+    // Grow YES
+    yesSize += 4;
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (yesSize / 2) + "px";
+
+    // Move NO
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+// Falling hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
